@@ -1,0 +1,26 @@
+name: Feature request
+description: 提议一个与项目安全边界一致的功能
+title: "[Feature]: "
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 先说明用户问题，而不是具体实现。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: 隐私、合规与平台边界
+      description: 说明需要的数据、外部服务和潜在滥用方式。
+    validations:
+      required: true
+

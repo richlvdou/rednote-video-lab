@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rednote-video-lab"
+version = "0.1.0"
+description = "Local-first toolkit for evidence-aware short-video seeding scripts and compliance review."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Rednote Video Lab contributors"}]
+keywords = ["short-video", "content-marketing", "rednote", "xiaohongshu", "openai"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.68.0,<3"]
+dev = ["build>=1.2", "ruff>=0.9"]
+
+[project.scripts]
+rednote-lab = "rednote_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/richlvdou/rednote-video-lab"
+Repository = "https://github.com/richlvdou/rednote-video-lab"
+Issues = "https://github.com/richlvdou/rednote-video-lab/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rednote_lab = ["web/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

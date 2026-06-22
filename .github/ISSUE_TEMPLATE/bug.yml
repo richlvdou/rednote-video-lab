@@ -1,0 +1,43 @@
+name: Bug report
+description: 报告可复现的问题；不要提交密钥或个人信息
+title: "[Bug]: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢报告。请先移除 API Key、个人数据和未授权内容。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: v0.1.0 / commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: 引擎
+      options: [本地规则, OpenAI provider, 与引擎无关]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现步骤
+      description: 使用匿名化、可公开的输入。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际结果
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全确认
+      options:
+        - label: 我已移除密钥、个人信息和商业机密
+          required: true
+

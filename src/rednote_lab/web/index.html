@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="本地优先的短视频种草脚本、证据标注与合规检查工作台" />
+    <title>Rednote Video Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Rednote Video Lab 首页">
+        <span class="brand-mark">R</span>
+        <span>Rednote Video Lab</span>
+      </a>
+      <div class="status"><span></span> 本地优先 · 人工复核</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Evidence-aware content workflow</p>
+          <h1>把“种草灵感”变成<br /><em>可拍、可证、可复核</em>的脚本</h1>
+          <p class="hero-copy">面向小红书等生活方式内容场景。先梳理真实证据，再生成标题、口播、分镜与风险提示。</p>
+        </div>
+        <div class="hero-note">
+          <strong>不做什么</strong>
+          <p>不抓取用户数据，不自动发布，不承诺流量，不替代平台审核或法律意见。</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="brief-form" class="brief-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step">01 / 创作简报</p>
+              <h2>先把事实放进来</h2>
+            </div>
+            <button class="text-button" id="sample-button" type="button">载入示例</button>
+          </div>
+
+          <label>产品或主题 <span>必填</span>
+            <input name="product" required maxlength="80" placeholder="例如：便携手冲咖啡杯" />
+          </label>
+          <label>目标受众 <span>必填</span>
+            <input name="audience" required maxlength="120" placeholder="例如：早八通勤、又不想喝速溶的上班族" />
+          </label>
+          <label>他们正在解决什么问题 <span>必填</span>
+            <textarea name="pain_point" required maxlength="240" rows="3" placeholder="具体到一个真实使用场景"></textarea>
+          </label>
+          <label>可展示的卖点 <small>用逗号或换行分隔</small>
+            <textarea name="selling_points" rows="3" placeholder="杯体与滤杯一体，冲煮刻度清晰，拆洗步骤少"></textarea>
+          </label>
+          <label>可追溯证据 <small>规格页、实拍记录、报告来源；不要编造</small>
+            <textarea name="evidence" rows="3" placeholder="产品说明书容量参数，连续 7 天通勤实拍记录"></textarea>
+          </label>
+
+          <div class="field-grid">
+            <label>视频时长
+              <select name="duration_seconds">
+                <option value="30">30 秒</option>
+                <option value="45">45 秒</option>
+                <option value="60">60 秒</option>
+                <option value="90">90 秒</option>
+              </select>
+            </label>
+            <label>表达语气
+              <select name="tone">
+                <option>真诚体验</option>
+                <option>克制、生活化</option>
+                <option>知识型测评</option>
+                <option>轻松朋友感</option>
+              </select>
+            </label>
+          </div>
+
+          <label>行动提示
+            <input name="call_to_action" value="先收藏，按自己的需要做功课" maxlength="120" />
+          </label>
+
+          <fieldset>
+            <legend>生成引擎</legend>
+            <label class="radio"><input type="radio" name="engine" value="local" checked /> 本地规则（零配置）</label>
+            <label class="radio"><input type="radio" name="engine" value="openai" /> OpenAI（需 API Key）</label>
+          </fieldset>
+
+          <button class="primary-button" type="submit"><span>生成创作方案</span><b>↗</b></button>
+          <p id="form-message" class="form-message" role="status"></p>
+        </form>
+
+        <section class="result-panel" id="result-panel" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon">✦</span>
+            <p class="step">02 / 创作方案</p>
+            <h2>你的脚本会出现在这里</h2>
+            <p>先载入示例，30 秒看懂完整流程。</p>
+          </div>
+          <div id="result-content" hidden></div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>Open source under Apache-2.0 · 非小红书官方产品 · v0.1.0</p>
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
