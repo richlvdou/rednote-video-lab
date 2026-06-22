@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
@@ -46,6 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    _configure_stdio()
     args = build_parser().parse_args()
     if args.command == "serve":
         serve(args.host, args.port)
@@ -65,3 +67,11 @@ def main() -> None:
         print(f"已生成 {output}")
     else:
         print(markdown)
+
+
+def _configure_stdio() -> None:
+    """Keep Chinese CLI output portable across Windows and CI consoles."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8", errors="replace")
