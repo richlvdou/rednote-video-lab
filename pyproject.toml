@@ -23,7 +23,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-openai = ["openai>=1.68.0,<3"]
+openai = ["openai>=1.68.0,<4"]
 dev = ["build>=1.2", "ruff>=0.9"]
 
 [project.scripts]
